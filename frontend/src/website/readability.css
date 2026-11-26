@@ -1,0 +1,309 @@
+/* Keep the arcade headings; use compact, legible terminal type for small UI text. */
+.app-shell
+  :is(
+    .nav-links a,
+    .nav-cta,
+    .mobile-section-nav a,
+    .primary-button,
+    .text-button,
+    .run-button,
+    .guided-controls .guided-play,
+    .workspace-topbar button,
+    .learn-speed .speed-control button,
+    .speed-control button
+  ) {
+  font-family: "DM Mono", monospace;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+}
+.app-shell
+  :is(
+    .field-label span,
+    .syntax-help,
+    .progress-copy,
+    .log-number,
+    .log-title > span,
+    .eviction-note span,
+    .eviction-note p,
+    .next-operation > span,
+    .state-head small,
+    .state-file small,
+    .frequency small,
+    .state-legend,
+    .visualizer-key,
+    .arena-topline,
+    .capacity-display,
+    .capacity-meter b,
+    .request-entry,
+    .frequency-direction,
+    .eviction-exit,
+    .lane-label span,
+    .lru-marker,
+    .mru-marker,
+    .memory-block small,
+    .hidden-lanes,
+    .more-blocks,
+    .operation-packet span,
+    .operation-packet small,
+    .eviction-packet span,
+    .eviction-packet small,
+    .inspect-panel span,
+    .inspect-panel small,
+    .arena-empty small,
+    .learn-speed > span,
+    .file-card small,
+    .file-card i,
+    .stage-caption,
+    .metrics span,
+    .structure-row > span,
+    .structure-row small,
+    .structure-card > p,
+    .campus-building small,
+    .building-request,
+    .route-label,
+    .route-result,
+    .campus-cache-head small,
+    .campus-origin small,
+    .campus-origin > span,
+    .campus-metrics span,
+    .incoming-file small,
+    .game-next p,
+    .activity-note,
+    .activity-help,
+    .game-file-action,
+    .activity-titlebar > span:last-child,
+    .cursor-toggle,
+    footer,
+    footer > a:last-child
+  ) {
+  font-family: "DM Mono", monospace;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: 0.015em;
+}
+.app-shell
+  :is(
+    .workspace-topbar,
+    .output-header,
+    .visualizer-bar,
+    .state-head > div,
+    .explanation-card > span,
+    .log-divider,
+    .game-hud span
+  ) {
+  font-family: "DM Mono", monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  letter-spacing: 0.04em;
+}
+.app-shell
+  :is(
+    .memory-block b,
+    .memory-block i,
+    .operation-packet b,
+    .eviction-packet b,
+    .inspect-panel b,
+    .state-file b,
+    .eviction-note b,
+    .file-card b,
+    .plain-rules strong,
+    .plain-rules span,
+    .empty-log span,
+    .campus-building strong,
+    .structure-row .map-nodes i,
+    .structure-row .buckets i
+  ) {
+  font-family: "DM Mono", monospace;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.app-shell :is(.editor textarea, .line-numbers) {
+  font-size: 14px;
+  line-height: 27px;
+}
+.app-shell
+  :is(
+    .field-label,
+    .log-title code,
+    .next-operation code,
+    .log-body > p,
+    .console-intro p,
+    .state-empty p,
+    .logic-steps p
+  ) {
+  font-size: 14px;
+  line-height: 1.75;
+}
+.app-shell :is(.eyebrow, .section-index) {
+  font-size: 10px;
+  line-height: 1.8;
+  letter-spacing: 0.02em;
+}
+.app-shell :is(.empty-log b, .state-empty b, .arena-empty b) {
+  font-size: 11px;
+  line-height: 1.8;
+  text-align: center;
+}
+
+/* Increase contrast where small secondary text was too faint. */
+.app-shell
+  :is(
+    .output-header,
+    .log-number,
+    .visualizer-key,
+    .arena-topline,
+    .capacity-meter b,
+    .request-entry,
+    .frequency-direction,
+    .eviction-exit,
+    .lru-marker,
+    .mru-marker,
+    .hidden-lanes,
+    .more-blocks,
+    .arena-empty small
+  ) {
+  color: #b8c1ce;
+}
+.app-shell
+  :is(
+    .field-label span,
+    .syntax-help,
+    .progress-copy,
+    .state-head small,
+    .state-file small,
+    .frequency small,
+    .state-legend,
+    .learn-speed > span,
+    .inspect-panel small,
+    .structure-row small,
+    .structure-row > span
+  ) {
+  color: #55534d;
+}
+.app-shell .file-card b {
+  color: #202b3d;
+}
+.app-shell .file-card small {
+  color: #55534d;
+}
+.app-shell .file-card i {
+  color: #963f39;
+}
+.app-shell .eviction-note p {
+  color: #dac1b5;
+}
+
+/* Let the slightly larger text fit naturally instead of clipping it. */
+.app-shell :is(.workspace-topbar, .output-header, .visualizer-bar) {
+  height: auto;
+  min-height: 52px;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-block: 12px;
+}
+.app-shell :is(.log-title, .state-head, .state-legend, .learn-speed) {
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.app-shell .log-title code {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.app-shell .learning-arena .memory-block {
+  width: 108px;
+  flex-basis: 108px;
+  height: 56px;
+  padding: 6px;
+}
+.app-shell .learning-arena .frequency-lane {
+  min-height: 70px;
+}
+.app-shell .learning-arena .arena-message {
+  font-size: 12px;
+  line-height: 1.5;
+  height: auto;
+  min-height: 42px;
+  padding: 9px 16px;
+  white-space: normal;
+}
+.app-shell .operation-packet {
+  max-width: 200px;
+}
+.app-shell .eviction-packet {
+  width: 140px;
+  grid-template-columns: 30px 1fr;
+}
+.app-shell .inspect-panel {
+  max-width: calc(100% - 34px);
+  bottom: 52px;
+}
+.app-shell .inspect-panel small {
+  overflow-wrap: anywhere;
+}
+.app-shell .arena-empty {
+  padding: 15px;
+  text-align: center;
+}
+.app-shell .stage-caption {
+  max-width: 310px;
+  bottom: 0;
+}
+.app-shell .guided-controls .guided-play {
+  min-height: 44px;
+  white-space: normal;
+}
+.app-shell footer {
+  flex-wrap: wrap;
+  gap: 18px;
+}
+@media (max-width: 1000px) {
+  .app-shell .nav-links {
+    gap: 14px;
+  }
+  .app-shell .nav-links a {
+    font-size: 12px;
+  }
+}
+@media (max-width: 720px) {
+  .app-shell .nav-cta {
+    font-size: 12px;
+    white-space: normal;
+    text-align: center;
+    max-width: 145px;
+  }
+  .app-shell .nav {
+    height: auto;
+    min-height: 76px;
+    padding-block: 12px;
+  }
+  .app-shell .stage-caption {
+    font-size: 12px;
+    max-width: 230px;
+  }
+  .app-shell .campus-buildings {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .app-shell .game-hud {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .app-shell .game-hud > div {
+    padding: 15px;
+    border-bottom: 2px solid #151d2a;
+  }
+  .app-shell .game-hud span {
+    margin-bottom: 8px;
+  }
+  .app-shell .workspace-topbar {
+    padding-inline: 12px;
+  }
+  .app-shell .workspace-topbar button {
+    margin-left: 0;
+  }
+  .app-shell .window-controls {
+    margin-right: 0;
+  }
+}

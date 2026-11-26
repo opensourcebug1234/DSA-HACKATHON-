@@ -1,0 +1,353 @@
+/* Simulation information participates in layout instead of overlapping the arena. */
+.app-shell .learning-arena {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  height: auto;
+  min-height: 600px;
+  padding: 22px;
+  min-width: 0;
+  animation: none;
+  background: #1a2435;
+}
+.app-shell .learning-arena .arena-grid {
+  pointer-events: none;
+}
+.app-shell .learning-arena .arena-topline {
+  position: relative;
+  inset: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  z-index: 1;
+}
+.app-shell .capacity-display {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.app-shell .capacity-display > small {
+  display: block;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.app-shell .request-flow {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-height: 72px;
+  padding: 12px;
+  background: #111925;
+  border: 1px solid #38465b;
+}
+.app-shell .request-flow-label {
+  font:
+    400 11px/1.5 "DM Mono",
+    monospace;
+  color: #acb8ca;
+  flex: 1 0 100%;
+}
+.app-shell .learning-arena :is(.operation-packet, .eviction-packet) {
+  position: relative;
+  inset: auto;
+  transform: none;
+  min-width: 0;
+  max-width: 100%;
+  width: auto;
+  padding: 7px 10px;
+  box-shadow: 2px 2px 0 #101622;
+  animation: request-settle 0.24s ease-out both;
+}
+.app-shell
+  .learning-arena
+  :is(
+    .operation-packet b,
+    .operation-packet small,
+    .eviction-packet b,
+    .eviction-packet small
+  ) {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.app-shell .learning-arena .frequency-lanes {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  height: auto;
+  min-height: 250px;
+  max-height: 380px;
+  overflow: auto;
+  gap: 12px;
+  padding: 3px 5px 8px 0;
+  transform: none;
+  transform-style: flat;
+  transition: none;
+  flex: 1;
+}
+.app-shell .learning-arena .frequency-lane {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr);
+  min-height: 0;
+  flex-shrink: 0;
+  animation: none;
+  transform: none;
+}
+.app-shell .learning-arena .lane-label {
+  padding: 12px 5px;
+}
+.app-shell .learning-arena .lane-track {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-content: flex-start;
+  overflow: visible;
+  padding: 10px;
+  min-width: 0;
+}
+.app-shell .lane-order {
+  flex: 1 0 100%;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  font:
+    400 11px/1.5 "DM Mono",
+    monospace;
+  color: #acb8ca;
+}
+.app-shell .learning-arena .memory-block {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  grid-template-rows: auto auto auto;
+  gap: 3px 9px;
+  align-items: center;
+  align-content: start;
+  flex: 0 0 136px;
+  width: 136px;
+  max-width: 100%;
+  height: auto;
+  min-height: 85px;
+  padding: 10px 8px;
+  animation: none;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.app-shell .learning-arena .memory-block .block-icon {
+  grid-column: 1;
+  grid-row: 1 / 4;
+  width: 26px;
+  height: 34px;
+}
+.app-shell .learning-arena .memory-block :is(b, i, small) {
+  position: static;
+  inset: auto;
+  transform: none;
+  margin: 0;
+  padding: 0;
+  grid-column: 2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  width: auto;
+  max-width: 100%;
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: left;
+}
+.app-shell .learning-arena .memory-block b {
+  grid-row: 1;
+}
+.app-shell .learning-arena .memory-block i {
+  grid-row: 2;
+}
+.app-shell .learning-arena .memory-block small {
+  grid-row: 3;
+  font-size: 11px;
+}
+.app-shell .learning-arena .memory-block:is(:hover, .selected, .just-touched) {
+  animation: none;
+  transform: none;
+  background: #fff5df;
+  border-color: #c49a4a;
+}
+.app-shell .learning-arena .arena-empty {
+  position: relative;
+  min-height: 250px;
+  height: auto;
+  flex: 1;
+  gap: 6px;
+}
+.app-shell .inspector-slot {
+  position: relative;
+  min-height: 100px;
+}
+.app-shell .inspector-slot > p {
+  margin: 0;
+  padding: 18px;
+  border: 1px dashed #526074;
+  font:
+    400 12px/1.7 "DM Mono",
+    monospace;
+  color: #acb8ca;
+}
+.app-shell .learning-arena .inspect-panel {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-shadow: 2px 2px 0 #101622;
+  padding: 14px 34px 14px 14px;
+  animation: none;
+}
+.app-shell .learning-arena .inspect-panel :is(b, small) {
+  overflow-wrap: anywhere;
+}
+.app-shell .learning-arena .inspect-panel button {
+  top: 9px;
+  right: 10px;
+}
+.app-shell .learning-arena .arena-message {
+  position: relative;
+  inset: auto;
+  flex-shrink: 0;
+  align-items: flex-start;
+  min-height: 48px;
+  width: 100%;
+  height: auto;
+  padding: 12px;
+  overflow-wrap: anywhere;
+  z-index: 1;
+}
+.app-shell .learning-arena .arena-message > span {
+  margin-top: 5px;
+}
+.app-shell .learning-panel {
+  min-width: 0;
+}
+.app-shell .learning-panel :is(h3, p) {
+  overflow-wrap: anywhere;
+}
+.app-shell .guided-controls {
+  grid-template-columns: minmax(0, 1fr) 42px 42px;
+  gap: 8px;
+}
+.app-shell .guided-controls .guided-play {
+  min-width: 0;
+  height: auto;
+  padding: 10px;
+}
+.app-shell .workspace-grid {
+  grid-template-columns: minmax(230px, 280px) minmax(0, 1fr) minmax(
+      220px,
+      275px
+    );
+}
+.app-shell .control-panel,
+.app-shell .state-panel {
+  min-width: 0;
+}
+.app-shell .control-actions {
+  grid-template-columns: minmax(0, 1fr) 42px 42px;
+}
+.app-shell .state-file {
+  min-width: 0;
+}
+
+/* Smooth easing, stable containers, and no whole-arena restart on each request. */
+.app-shell
+  :is(
+    .request-entry i,
+    .capacity-meter i.filled,
+    .empty-slots i,
+    .log-entry,
+    .state-card,
+    .travelling-packet
+  ) {
+  animation-timing-function: ease-in-out;
+}
+.app-shell .log-entry {
+  animation-duration: 0.2s;
+}
+.app-shell .state-card {
+  animation: none;
+}
+.app-shell .campus-board .travelling-packet {
+  animation-duration: 0.4s;
+  animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.app-shell .global-pointer .cursor-character {
+  animation: cursor-character-hop 1.8s ease-in-out infinite;
+}
+.app-shell .global-pointer .cursor-click-ring {
+  animation-timing-function: ease-out;
+}
+@keyframes request-settle {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (max-width: 1100px) {
+  .app-shell .visualizer-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .app-shell .learning-arena {
+    border-right: 0;
+    border-bottom: 4px solid #151d2a;
+  }
+  .app-shell .workspace-grid {
+    grid-template-columns: 260px minmax(0, 1fr);
+  }
+  .app-shell .state-panel {
+    grid-column: 1 / -1;
+    border-left: 0;
+    border-top: 4px solid #151d2a;
+  }
+}
+@media (max-width: 720px) {
+  .app-shell .learning-arena {
+    padding: 16px 12px;
+    min-height: 580px;
+  }
+  .app-shell .learning-arena .frequency-lane {
+    grid-template-columns: 48px minmax(0, 1fr);
+  }
+  .app-shell .learning-arena .lane-track {
+    padding: 8px;
+  }
+  .app-shell .learning-arena .memory-block {
+    flex-basis: 128px;
+    width: 128px;
+  }
+  .app-shell .workspace-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .app-shell .control-panel {
+    border-right: 0;
+  }
+  .app-shell .state-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-shell .learning-arena *,
+  .app-shell .global-pointer * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
